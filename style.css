@@ -1,0 +1,282 @@
+/* පොදු ශෛලීන් */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a; /* අඳුරු පසුබිම */
+    color: #e0e0e0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =================== සජීවිකරණ සහ Modal (පෙර කේතයට සමානයි) =================== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
+#app-container.hidden { display: none; }
+
+/* Modal Styles - (පෙර කේතයට සමානයි) */
+.modal { display: flex; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); justify-content: center; align-items: center; }
+.modal-content { background-color: #1e1e1e; padding: 40px; border-radius: 10px; max-width: 400px; text-align: center; animation: slideUp 0.6s ease-out; }
+/* ... (login input, button, divider styles පෙර කේතයට සමානයි) ... */
+.divider { display: flex; align-items: center; text-align: center; color: #555; margin: 25px 0; }
+.divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #333; }
+.g_id_signin { margin: 0 auto 20px auto; width: fit-content; }
+
+/* =================== යෙදුම් ව්‍යුහය =================== */
+#app-container {
+    display: flex;
+    width: 100%;
+}
+
+/* පැති තීරුව (Sidebar) - තිර රූපයේ මෙන් පටුයි */
+#sidebar {
+    width: 70px; /* ඉතා පටුයි */
+    background-color: #1a1a1a;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #333;
+    transition: width 0.3s;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.menu-icon {
+    font-size: 28px !important;
+    cursor: pointer;
+    color: #999;
+}
+
+.app-name {
+    display: none; /* නම සඟවා ඇත (පටු තීරුව සඳහා) */
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0 0;
+}
+
+.nav-links li a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    text-decoration: none;
+    color: #e0e0e0;
+    border-radius: 50%; /* වටකුරු නිරූපක */
+    margin: 10px 0;
+    transition: background-color 0.2s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    background-color: #333;
+    color: #fff;
+}
+
+.icon {
+    font-size: 24px !important;
+}
+
+/* නව චැට් බොත්තම */
+.new-chat-btn {
+    background-color: #333;
+    color: #e0e0e0;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.new-chat-btn:hover {
+    background-color: #444;
+}
+
+/* පහළ සබැඳි */
+.bottom-links {
+    margin-top: auto;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+.bottom-links a {
+    color: #888;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.bottom-links .icon {
+    margin: 0;
+}
+
+/* ප්‍රධාන අන්තර්ගතය */
+#main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ඉහළ තීරුව (Top Bar) */
+#top-bar {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid #333;
+    background-color: #1a1a1a;
+    min-height: 50px;
+}
+
+.app-title-desktop {
+    margin-right: auto;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffcc00;
+    display: none; /* පටු තීරුවේ සඟවන්න */
+}
+
+.profile-icon {
+    font-size: 38px !important;
+    color: #444; /* තිර රූපයේ මෙන් අඳුරු නිරූපකය */
+    border-radius: 50%;
+    cursor: pointer;
+    background-color: #ccc;
+    padding: 2px;
+}
+
+/* චැට් අතුරුමුහුණත */
+#chat-interface {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* මැදට සමපාත කිරීමට */
+    padding: 20px 0;
+    overflow-y: auto; 
+}
+
+#chat-messages {
+    width: 100%;
+    max-width: 760px; /* Gemini පෙනුමට සමාන උපරිම පළල */
+    padding: 0 20px;
+}
+
+/* දැන්වීම් ප්‍රදේශය (සරල කර ඇත) */
+#ad-animation-area {
+    width: 100%;
+    max-width: 760px; 
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 25px;
+    background-color: #222;
+    border-radius: 8px;
+    font-size: small;
+    color: #ffcc00;
+}
+
+/* පණිවිඩ බුබුල */
+.message-bubble {
+    padding: 15px 18px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    max-width: 95%;
+    line-height: 1.6;
+    background: none !important; /* පසුබිම් වර්ණ ඉවත් කර ඇත */
+}
+
+.user-bubble {
+    text-align: right;
+    margin-left: auto;
+    color: #fff;
+}
+
+.ai-bubble {
+    text-align: left;
+    margin-right: auto;
+    color: #e0e0e0;
+    border-bottom: 1px solid #2a2a2a; /* සියුම් වෙන් කිරීමක් */
+}
+
+/* ආදාන ප්‍රදේශය */
+#input-area {
+    position: sticky; 
+    bottom: 0;
+    padding: 15px 0;
+    background-color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    width: 100%;
+}
+
+#input-box-container {
+    display: flex;
+    align-items: flex-end; /* අයිකන පහළට පෙළගස්වන්න */
+    background-color: #333;
+    border-radius: 25px; 
+    padding: 8px 15px;
+    width: 100%;
+    max-width: 760px; /* චැට් ප්‍රදේශයේ පළලට සමානයි */
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); /* සරල සෙවනැල්ලක් */
+}
+
+#file-upload-btn, #send-button {
+    background: none;
+    border: none;
+    color: #999;
+    padding: 0 8px;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+#send-button {
+    padding: 0 0 0 8px;
+    color: #ffcc00; /* යැවීමේ බොත්තමට වර්ණයක් */
+}
+
+#send-button:hover {
+    color: #e6b800;
+}
+
+#user-input {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    color: #e0e0e0;
+    font-size: 16px;
+    resize: none;
+    padding: 10px 10px;
+    outline: none;
+    overflow-y: hidden;
+    min-height: 20px;
+    max-height: 150px;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: #777;
+    margin-top: 8px;
+}

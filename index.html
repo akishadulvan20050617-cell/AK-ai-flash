@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ak Flash - AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    
+    <script src="https://accounts.google.com/gsi/client" async defer></script> 
+</head>
+<body>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Sign in to Ak Flash</h2>
+
+            <div id="g_id_onload"
+                 data-client_id="YOUR_GOOGLE_CLIENT_ID" 
+                 data-context="signin"
+                 data-ux_mode="popup"
+                 data-callback="handleCredentialResponse" 
+                 data-auto_prompt="false">
+            </div>
+
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="rectangular"
+                 data-theme="outline"
+                 data-text="signin_with"
+                 data-size="large"
+                 data-logo_alignment="left">
+            </div>
+
+            <div class="divider">OR</div> 
+
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email (ak@flash.com)" required>
+                <input type="password" id="password" placeholder="Password (1234)" required>
+                <button type="submit" class="login-btn">Sign In</button>
+                <p class="error-message" id="login-error"></p>
+            </form>
+        </div>
+    </div>
+    <div id="app-container" class="hidden"> 
+        
+        <div id="sidebar">
+            <div class="sidebar-header">
+                <span id="menu-toggle" class="material-icons menu-icon">menu</span>
+                <h1 class="app-name">Ak Flash</h1> 
+            </div>
+            
+            <div class="nav-section">
+                <button class="new-chat-btn"><span class="material-icons">add</span> New Chat</button>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#" id="chat-mode-btn" class="active" title="Chat"><span class="icon material-icons">chat</span></a></li>
+                <li><a href="#" id="image-generate-btn" title="Image Generate"><span class="icon material-icons">image</span></a></li>
+                </ul>
+
+            <div class="bottom-links">
+                <a href="#" id="logout-btn"><span class="icon
